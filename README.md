@@ -14,9 +14,10 @@ Testimonial sliders show one text at a time with no idea how many there are or h
 
 ## Features
 
-- Star ratings with the average
+- Star ratings with the average and how they are spread
 - Review form with limits and clear messages
 - Autoplay that stops while you read
+- Search in the reviews, and a filter by stars
 - Own reviews can be removed
 - Buttons and keyboard control
 

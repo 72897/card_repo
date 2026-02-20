@@ -1,5 +1,7 @@
 import { expect, test } from "vitest";
-import { average, loadReviews, makeReview, saveReviews } from "./reviews";
+import * as rules from "./reviews";
+
+const { average, loadReviews, makeReview, saveReviews } = rules;
 
 test("a review needs a name, a text and 1 to 5 stars", () => {
   expect(makeReview({ name: " ", text: "x", rating: 5 }).error).toMatch(/name/);
@@ -20,4 +22,20 @@ test("damaged storage does not break the page", () => {
   expect(loadReviews(box)).toEqual([]);
   saveReviews([{ id: 1 }], box);
   expect(loadReviews(box)).toEqual([{ id: 1 }]);
+});
+test("ratings are counted per star", () => {
+  const rows = rules.breakdown([{ rating: 5 }, { rating: 5 }, { rating: 2 }]);
+  expect(rows[0]).toEqual({ stars: 5, count: 2, percent: 67 });
+  expect(rows.map((row) => row.count)).toEqual([2, 0, 0, 1, 0]);
+  expect(rules.breakdown([])[0].percent).toBe(0);
+});
+test("reviews can be filtered by words and stars", () => {
+  const list = [
+    { name: "Asha", job: "Doctor", text: "Quick help", rating: 5 },
+    { name: "Ravi", job: "Teacher", text: "Slow help", rating: 3 },
+  ];
+  expect(rules.filterReviews(list, { query: "HELP doctor" })).toEqual([list[0]]);
+  expect(rules.filterReviews(list, { stars: 3 })).toEqual([list[1]]);
+  expect(rules.filterReviews(list, {})).toHaveLength(2);
+  expect(rules.filterReviews(list, { query: "quick", stars: 3 })).toEqual([]);
 });

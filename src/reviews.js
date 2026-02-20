@@ -33,3 +33,19 @@ export function makeReview(input) {
 
 export const average = (reviews) =>
   reviews.length ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length : 0;
+
+/** [{ stars: 5, count, percent }, ... { stars: 1 }] */
+export function breakdown(reviews) {
+  return [5, 4, 3, 2, 1].map((stars) => {
+    const count = reviews.filter((review) => review.rating === stars).length;
+    return { stars, count, percent: reviews.length ? Math.round((count / reviews.length) * 100) : 0 };
+  });
+}
+
+export function filterReviews(reviews, { query = "", stars = 0 }) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  return reviews.filter((review) => {
+    const text = `${review.name} ${review.job} ${review.text}`.toLowerCase();
+    return (!stars || review.rating === stars) && words.every((word) => text.includes(word));
+  });
+}

@@ -20,7 +20,7 @@ const Testimonials = ({ reviews, onDelete }) => {
 
   function surprise() {
     // Never lands on the review that is already shown
-    go(1 + Math.floor(Math.random() * (reviews.length - 1)));
+    if (reviews.length > 1) go(1 + Math.floor(Math.random() * (reviews.length - 1)));
   }
 
   function onKeyDown(event) {
