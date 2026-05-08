@@ -48,7 +48,7 @@ const App = () => {
       ) : (
         <p className="py-20" role="status">No review matches.</p>
       )}
-      <ReviewForm onAdd={(review) => setMine((prev) => [review, ...prev])} />
+      <ReviewForm reviews={reviews} onAdd={(review) => setMine((prev) => [review, ...prev])} />
     </main>
   );
 };

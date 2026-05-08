@@ -39,3 +39,8 @@ test("reviews can be filtered by words and stars", () => {
   expect(rules.filterReviews(list, {})).toHaveLength(2);
   expect(rules.filterReviews(list, { query: "quick", stars: 3 })).toEqual([]);
 });
+test("the same review with other spacing or signs is a duplicate", () => {
+  const list = [{ name: "Asha Rao", text: "Good work!" }];
+  expect(rules.isDuplicate(list, { name: "asha  rao", text: "good work" })).toBe(true);
+  expect(rules.isDuplicate(list, { name: "Ravi", text: "Good work!" })).toBe(false);
+});

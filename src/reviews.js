@@ -49,3 +49,8 @@ export function filterReviews(reviews, { query = "", stars = 0 }) {
     return (!stars || review.rating === stars) && words.every((word) => text.includes(word));
   });
 }
+
+const plain = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+export const isDuplicate = (reviews, { name, text }) =>
+  reviews.some((review) => plain(review.name) === plain(name) && plain(review.text) === plain(text));
