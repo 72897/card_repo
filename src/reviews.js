@@ -1,0 +1,35 @@
+const KEY = "myReviews";
+export const LIMITS = { name: 40, job: 40, text: 300 };
+
+export function loadReviews(storage = localStorage) {
+  try {
+    const list = JSON.parse(storage.getItem(KEY));
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+export const saveReviews = (list, storage = localStorage) => storage.setItem(KEY, JSON.stringify(list));
+
+/** Returns { review } for valid input and { error } otherwise. */
+export function makeReview(input) {
+  const [name, job, text] = ["name", "job", "text"].map((key) => (input[key] ?? "").trim().slice(0, LIMITS[key]));
+  const rating = Number(input.rating);
+  if (!name || !text) return { error: "Please enter your name and your review." };
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return { error: "Please choose 1 to 5 stars." };
+  return {
+    review: {
+      id: crypto.randomUUID(),
+      name,
+      job: job || "Customer",
+      text,
+      rating,
+      mine: true,
+      image: `https://ui-avatars.com/api/?${new URLSearchParams({ name, size: 256, background: "7c3aed", color: "fff" })}`,
+    },
+  };
+}
+
+export const average = (reviews) =>
+  reviews.length ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length : 0;
