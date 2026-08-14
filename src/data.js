@@ -1,6 +1,7 @@
 const reviews = [
   {
     id: 1,
+    rating: 5,
     name: "Pranay Gupta",
     job: "Software Engineer",
     image:
@@ -9,6 +10,7 @@ const reviews = [
   },
   {
     id: 2,
+    rating: 4,
     name: "Abir Pal",
     job: "Graphic Designer",
     image:
@@ -17,6 +19,7 @@ const reviews = [
   },
   {
     id: 3,
+    rating: 5,
     name: "Soumya Banerjee",
     job: "Marketing Manager",
     image:
@@ -25,6 +28,7 @@ const reviews = [
   },
   {
     id: 4,
+    rating: 4,
     name: "Saikat Mukherjee",
     job: "Content Strategist",
     image:
@@ -33,6 +37,7 @@ const reviews = [
   },
   {
     id: 5,
+    rating: 5,
     name: "Aritra Biswas",
     job: "Data Analyst",
     image: "https://avatars.githubusercontent.com/u/93366359?v=4",
