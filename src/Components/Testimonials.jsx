@@ -29,6 +29,12 @@ const Testimonials = ({ reviews, onDelete }) => {
   }
 
   const review = reviews[current];
+  const [copied, setCopied] = useState(null);
+
+  async function copy() {
+    const quote = `"${review.text}" (${review.name}, ${review.job})`;
+    await navigator.clipboard.writeText(quote).then(() => setCopied(review.id), () => setCopied("failed"));
+  }
   const arrow = "p-1 text-3xl text-violet-500 hover:text-violet-700 cursor-pointer";
 
   return (
@@ -56,6 +62,9 @@ const Testimonials = ({ reviews, onDelete }) => {
         <button onClick={() => go(1)} aria-label="Next review" className={arrow}><FiChevronRight /></button>
       </div>
       <p className="text-sm text-slate-500">{current + 1} of {reviews.length}</p>
+      <button onClick={copy} className="mt-2 text-sm underline text-violet-700">
+        {copied === "failed" ? "Your browser did not allow copying" : copied === review.id ? "Copied" : "Copy as quote"}
+      </button>
 
       <button
         onClick={surprise}
