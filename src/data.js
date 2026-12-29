@@ -4,7 +4,7 @@ const reviews = [
     name: "Pranay Gupta",
     job: "Software Engineer",
     image:
-      "https://aeccc.targettechnology.in/static/media/PranayGupta.f3c530b7630ba8efb2ab.jpg",
+      "https://ui-avatars.com/api/?name=Pranay+Gupta&size=256&background=7c3aed&color=fff",
     text: "I have had the pleasure of working with this team on several projects, and I am consistently impressed with their technical expertise and ability to deliver quality solutions on time and within budget. They are a true partner and an asset to any project.",
   },
   {
@@ -12,7 +12,7 @@ const reviews = [
     name: "Abir Pal",
     job: "Graphic Designer",
     image:
-      "https://aeccc.targettechnology.in/static/media/AbirPal.574a09ad7cb325853b29.jpg",
+      "https://ui-avatars.com/api/?name=Abir+Pal&size=256&background=7c3aed&color=fff",
     text: "I have been working with this company for several years now, and I have always been impressed with their creativity and attention to detail. They are true professionals who take pride in their work and always go above and beyond to deliver exceptional results.",
   },
   {
@@ -20,7 +20,7 @@ const reviews = [
     name: "Soumya Banerjee",
     job: "Marketing Manager",
     image:
-      "https://aeccc.targettechnology.in/static/media/SoumyaBanerjee.2e2521d6029842435080.jpg",
+      "https://ui-avatars.com/api/?name=Soumya+Banerjee&size=256&background=7c3aed&color=fff",
     text: "I am thrilled with the results of our recent marketing campaign, and it wouldn't have been possible without the hard work and dedication of the entire team. Thank you for your exceptional work!",
   },
   {
@@ -28,7 +28,7 @@ const reviews = [
     name: "Saikat Mukherjee",
     job: "Content Strategist",
     image:
-      "https://aeccc.targettechnology.in/static/media/SaikatMukherjee.033310703edff52d0532.jpg",
+      "https://ui-avatars.com/api/?name=Saikat+Mukherjee&size=256&background=7c3aed&color=fff",
     text: "I have worked with many content creators over the years, but none have impressed me as much as this team. They have a knack for crafting compelling and engaging content that resonates with our audience and drives real results. I highly recommend them!",
   },
   {
